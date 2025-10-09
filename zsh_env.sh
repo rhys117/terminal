@@ -7,10 +7,11 @@ fi
 
 #!/bin/zsh
 
-DEVELOPMENT_PATH=${DEVELOPMENT_PATH:-"/Users/rhysmurray/Development"}
+DEVELOPMENT_PATH=${DEVELOPMENT_PATH:-"/Users/rhys/Development"}
 SCRIPT="${(%):-%N}"
 THIS_SCRIPTS_PATH=`dirname $SCRIPT`
 COMMANDS_PATH="$THIS_SCRIPTS_PATH/commands"
+export ZSH_DISABLE_COMPFIX=true
 
 # Add commonly used folders to $PATH
 if [[ $PATH != *"$COMMANDS_PATH"* ]]; then
@@ -28,7 +29,7 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 
 # zsh theme
-source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
+source ~/powerlevel10k/powerlevel10k.zsh-theme
 
 # Plugins
 plugins=(
@@ -77,7 +78,7 @@ export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
 # Specify default editor. Possible values: vim, nano, ed etc.
 export EDITOR=nano
-export QUICK_FILE_EDITOR=code
+export QUICK_FILE_EDITOR=zed
 
 # File search functions
 function f() { find . -iname "*$1*" ${@:2} }
