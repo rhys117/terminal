@@ -1,0 +1,21 @@
+[
+  {
+    "label": "Debug test at cursor",
+    "adapter": "rdbg",
+    "request": "launch",
+    "command": "bin/rails",
+    "args": ["test", "$ZED_RELATIVE_FILE:$ZED_ROW"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Debug Rails server",
+    "adapter": "rdbg",
+    "request": "launch",
+    "command": "./bin/rails",
+    "args": ["server"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "env": {
+      "RUBY_DEBUG_OPEN": "true"
+    }
+  }
+]

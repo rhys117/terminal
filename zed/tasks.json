@@ -1,0 +1,73 @@
+[
+  {
+    "label": "test $ZED_RELATIVE_FILE -n /$ZED_CUSTOM_RUBY_TEST_NAME/",
+    "command": "bin/rails",
+    "args": ["test", "$ZED_RELATIVE_FILE", "-n", "\"$ZED_CUSTOM_RUBY_TEST_NAME\""],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "tags": ["ruby-test"]
+  },
+  {
+    "label": "Rails: test at cursor",
+    "command": "bin/rails",
+    "args": ["test", "$ZED_RELATIVE_FILE:$ZED_ROW"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Rails: test file",
+    "command": "bin/rails",
+    "args": ["test", "$ZED_RELATIVE_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Go to test",
+    "command": "zed -a \"$(ruby ~/.config/zed/scripts/related_file.rb test \"$ZED_RELATIVE_FILE\" \"$ZED_ROW\")\"",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "never",
+    "hide": "on_success"
+  },
+  {
+    "label": "Go to related file",
+    "command": "zed -a \"$(ruby ~/.config/zed/scripts/related_file.rb related \"$ZED_RELATIVE_FILE\" \"$ZED_ROW\")\"",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "never",
+    "hide": "on_success"
+  },
+  {
+    "label": "lazygit",
+    "command": "lazygit",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "hide": "always"
+  },
+  {
+    "label": "gh: open PR in browser",
+    "command": "gh pr view --web",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "gh: PR checks",
+    "command": "gh pr checks",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "rubocop -a $ZED_RELATIVE_FILE",
+    "command": "bundle",
+    "args": ["exec", "rubocop", "-a", "$ZED_RELATIVE_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "haml-lint $ZED_RELATIVE_FILE",
+    "command": "bundle",
+    "args": ["exec", "haml-lint", "$ZED_RELATIVE_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "srb tc",
+    "command": "bundle",
+    "args": ["exec", "srb", "tc"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

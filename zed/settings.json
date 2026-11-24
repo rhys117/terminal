@@ -1,0 +1,145 @@
+{
+  "base_keymap": "JetBrains",
+  "cli_default_open_behavior": "new_window",
+  "autosave": "on_focus_change",
+  "restore_on_startup": "last_session",
+  "project_panel": {
+    "dock": "left",
+    "auto_reveal_entries": true
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": true,
+      "delay_ms": 500
+    }
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 16,
+  "tab_size": 2,
+  "auto_install_extensions": {
+    "new-darcula": true,
+    "jetbrains-new-ui-icons": true,
+    "codebook": true
+  },
+  "buffer_font_family": "JetBrains Mono",
+  "sticky_scroll": {
+    "enabled": true
+  },
+  "minimap": {
+    "show": "auto"
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "theme": {
+    "mode": "system",
+    "light": "New Darcula Light",
+    "dark": "Ayu Dark"
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "JetBrains New UI Icons (Light)",
+    "dark": "JetBrains New UI Icons (Dark)"
+  },
+  "inlay_hints": {
+    "enabled": true
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/.jj",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+    "**/node_modules",
+    "**/tmp",
+    "**/log",
+    "**/coverage",
+    "**/public/packs",
+    "**/public/packs-test",
+    "**/public/assets",
+    "**/vendor/bundle",
+    "**/.ruby-lsp"
+  ],
+  "languages": {
+    "Ruby": {
+      "language_servers": ["ruby-lsp", "sorbet", "!rubocop", "!solargraph", "!steep", "!kanayago", "!fuzzy-ruby-server", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "ruby-lsp"
+        }
+      },
+      "format_on_save": "off"
+    },
+    "HAML": {
+      "language_servers": ["tailwindcss-language-server", "..."]
+    },
+    "JavaScript": {
+      "code_actions_on_format": {
+        "source.fixAll.eslint": true
+      }
+    }
+  },
+  "lsp": {
+    "ruby-lsp": {
+      "initialization_options": {
+        "formatter": "rubocop",
+        "linters": ["rubocop"],
+        "featuresConfiguration": {
+          "inlayHint": {
+            "implicitHashValue": true,
+            "implicitRescue": true
+          }
+        }
+      }
+    },
+    "tailwindcss-language-server": {
+      "settings": {
+        "includeLanguages": {
+          "haml": "html"
+        },
+        "experimental": {
+          "classRegex": [
+            "class:\\s*\"([^\"]*)\"",
+            "class:\\s*'([^']*)'"
+          ]
+        }
+      }
+    },
+    "yaml-language-server": {
+      "settings": {
+        "yaml": {
+          "schemas": {
+            "https://raw.githubusercontent.com/buildkite/pipeline-schema/main/schema.json": [".buildkite/*.yml", ".buildkite/**/*.yml"]
+          }
+        }
+      }
+    }
+  }
+}

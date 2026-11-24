@@ -1,0 +1,58 @@
+{
+  "Minitest test": {
+    "prefix": "test",
+    "body": ["test \"${1:does something}\" do", "  $0", "end"]
+  },
+  "Minitest describe block": {
+    "prefix": "describe",
+    "body": ["describe \"${1:#method}\" do", "  $0", "end"]
+  },
+  "Minitest setup": {
+    "prefix": "setup",
+    "body": ["setup do", "  $0", "end"]
+  },
+  "assert_equal": {
+    "prefix": "ae",
+    "body": ["assert_equal ${1:expected}, ${2:actual}"]
+  },
+  "assert_difference": {
+    "prefix": "adiff",
+    "body": ["assert_difference \"${1:Model.count}\", ${2:1} do", "  $0", "end"]
+  },
+  "assert_no_difference": {
+    "prefix": "anodiff",
+    "body": ["assert_no_difference \"${1:Model.count}\" do", "  $0", "end"]
+  },
+  "assert_raises": {
+    "prefix": "araise",
+    "body": ["assert_raises(${1:StandardError}) do", "  $0", "end"]
+  },
+  "travel_to": {
+    "prefix": "travel",
+    "body": ["travel_to ${1:Time.zone.local(2026, 1, 1)} do", "  $0", "end"]
+  },
+  "Sorbet sig": {
+    "prefix": "sig",
+    "body": ["sig { params(${1:arg}: ${2:String}).returns(${3:T::Boolean}) }"]
+  },
+  "Sorbet void sig": {
+    "prefix": "sigv",
+    "body": ["sig { params(${1:arg}: ${2:String}).void }"]
+  },
+  "T.let": {
+    "prefix": "tlet",
+    "body": ["T.let(${1:value}, ${2:Type})"]
+  },
+  "typed: strict": {
+    "prefix": "typed",
+    "body": ["# typed: ${1:strict}", "# frozen_string_literal: true", "", "$0"]
+  },
+  "GetText translation": {
+    "prefix": "_",
+    "body": ["_(\"${1:English text}\")"]
+  },
+  "PaperTrail whodunnit": {
+    "prefix": "whodunnit",
+    "body": ["PaperTrail.with(whodunnit: ${1:user}.id, audit_trail_name: ${1:user}.name) do", "  $0", "end"]
+  }
+}

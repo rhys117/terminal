@@ -1,0 +1,22 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "shift shift": "file_finder::Toggle",
+      "ctrl-shift-r":["task::Spawn", { "task_name": "Rails: test at cursor" }],
+      "ctrl-alt-shift-r": ["task::Spawn", { "task_name": "Rails: test file" }],
+      "ctrl-r": "task::Rerun",
+      "ctrl-alt-g": ["task::Spawn", { "task_name": "lazygit", "reveal_target": "center" }],
+      "cmd-escape": ["agent::NewExternalAgentThread", { "agent": "claude-acp" }]
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-shift-t": ["task::Spawn", { "task_name": "Go to test" }],
+      "ctrl-cmd-up": ["task::Spawn", { "task_name": "Go to related file" }],
+      "ctrl-alt-p": "editor::CopyPermalinkToLine",
+      "ctrl-alt-shift-p": "editor::OpenPermalinkToLine"
+    }
+  }
+]
