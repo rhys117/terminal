@@ -99,6 +99,34 @@ function search-history { history | grep "$@" }
 # Amend last git commit
 function git-amend { git commit -m "$@" --amend }
 
+# Stash, update main, return to branch, merge main, then re-apply stash
+function gsmerge {
+  local current_branch
+  current_branch=$(git rev-parse --abbrev-ref HEAD) || return 1
+
+  if [[ "$current_branch" == "main" || "$current_branch" == "HEAD" ]]; then
+    echo "gsmerge: must be on a feature branch (currently on '$current_branch')."
+    return 1
+  fi
+
+  local stash_before stash_after stashed=0
+  stash_before=$(git rev-parse --verify --quiet refs/stash)
+  git stash || return 1
+  stash_after=$(git rev-parse --verify --quiet refs/stash)
+  [[ "$stash_before" != "$stash_after" ]] && stashed=1
+
+  git checkout main && git pull && git checkout "$current_branch" || return 1
+
+  if git merge main; then
+    if (( stashed )); then
+      git stash apply
+    fi
+  else
+    echo "gsmerge: merge conflicts — resolve them, then run 'git stash apply' to restore your changes."
+    return 1
+  fi
+}
+
 # Kubernetes follow pods logs with matching label tag arg
 function ku-follow-logs {
   kubectl logs -l $@ -f
