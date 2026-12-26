@@ -7,7 +7,7 @@ fi
 
 #!/bin/zsh
 
-DEVELOPMENT_PATH=${DEVELOPMENT_PATH:-"/Users/rhys/Development"}
+DEVELOPMENT_PATH=${DEVELOPMENT_PATH:-"$HOME/Development"}
 SCRIPT="${(%):-%N}"
 THIS_SCRIPTS_PATH=`dirname $SCRIPT`
 COMMANDS_PATH="$THIS_SCRIPTS_PATH/commands"
@@ -29,7 +29,10 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 
 # zsh theme
-source ~/powerlevel10k/powerlevel10k.zsh-theme
+for theme in ~/powerlevel10k /opt/homebrew/share/powerlevel10k; do
+  [[ -r "$theme/powerlevel10k.zsh-theme" ]] && source "$theme/powerlevel10k.zsh-theme" && break
+done
+unset theme
 
 # Plugins
 plugins=(
@@ -61,9 +64,8 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-# NVM loading
-export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+# mise: ruby/node versions (reads .ruby-version, mise.toml; global defaults in ~/.config/mise/config.toml)
+eval "$(mise activate zsh)"
 
 
 # zsh auto completions
@@ -95,6 +97,34 @@ function search-history { history | grep "$@" }
 
 # Amend last git commit
 function git-amend { git commit -m "$@" --amend }
+
+# Stash, update main, return to branch, merge main, then re-apply stash
+function gsmerge {
+  local current_branch
+  current_branch=$(git rev-parse --abbrev-ref HEAD) || return 1
+
+  if [[ "$current_branch" == "main" || "$current_branch" == "HEAD" ]]; then
+    echo "gsmerge: must be on a feature branch (currently on '$current_branch')."
+    return 1
+  fi
+
+  local stash_before stash_after stashed=0
+  stash_before=$(git rev-parse --verify --quiet refs/stash)
+  git stash || return 1
+  stash_after=$(git rev-parse --verify --quiet refs/stash)
+  [[ "$stash_before" != "$stash_after" ]] && stashed=1
+
+  git checkout main && git pull && git checkout "$current_branch" || return 1
+
+  if git merge main; then
+    if (( stashed )); then
+      git stash apply
+    fi
+  else
+    echo "gsmerge: merge conflicts — resolve them, then run 'git stash apply' to restore your changes."
+    return 1
+  fi
+}
 
 # Kubernetes follow pods logs with matching label tag arg
 function ku-follow-logs {
@@ -133,28 +163,6 @@ alias tail-puma="tail -f ~/Library/Logs/puma-dev.log"
 
 # Yaml lint ignore line length
 alias yamllint-relaxed='yamllint -d "{extends: relaxed, rules: {line-length: disable}}"'
-
-# Ensure load correct node version
-autoload -U add-zsh-hook
-# load-nvmrc() {
-#   local node_version="$(nvm version)"
-#   local nvmrc_path="$(nvm_find_nvmrc)"
-
-#   if [ -n "$nvmrc_path" ]; then
-#     local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
-
-#     if [ "$nvmrc_node_version" = "N/A" ]; then
-#       nvm install
-#     elif [ "$nvmrc_node_version" != "$node_version" ]; then
-#       nvm use
-#     fi
-#   elif [ "$node_version" != "$(nvm version default)" ]; then
-#     echo "Reverting to nvm default version"
-#     nvm use default
-#   fi
-# }
-# add-zsh-hook chpwd load-nvmrc
-# load-nvmrc
 
 export CLICOLOR=1
 

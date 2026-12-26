@@ -113,3 +113,15 @@ source ~/path/to/repo/terminal/zsh_env.sh
 ```
 chmod 755 "commands/<command name>"
 ```
+
+9. Ruby and Node with mise (zsh_env.sh runs `mise activate zsh`)
+```
+brew install mise libyaml openssl@3
+mise settings set idiomatic_version_file_enable_tools ruby   # read .ruby-version
+mise settings set ruby.compile true                         # build with ruby-build
+mise use -g node@24 ruby@<version>
+```
+For non-interactive login shells (IDEs, puma-dev), add to `~/.zprofile` after `brew shellenv`:
+```
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+```
