@@ -7,7 +7,7 @@ fi
 
 #!/bin/zsh
 
-DEVELOPMENT_PATH=${DEVELOPMENT_PATH:-"/Users/rhys/Development"}
+DEVELOPMENT_PATH=${DEVELOPMENT_PATH:-"$HOME/Development"}
 SCRIPT="${(%):-%N}"
 THIS_SCRIPTS_PATH=`dirname $SCRIPT`
 COMMANDS_PATH="$THIS_SCRIPTS_PATH/commands"
@@ -29,7 +29,10 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 
 # zsh theme
-source ~/powerlevel10k/powerlevel10k.zsh-theme
+for theme in ~/powerlevel10k /opt/homebrew/share/powerlevel10k; do
+  [[ -r "$theme/powerlevel10k.zsh-theme" ]] && source "$theme/powerlevel10k.zsh-theme" && break
+done
+unset theme
 
 # Plugins
 plugins=(
